@@ -26,7 +26,6 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
-      - uses: android-actions/setup-android@v3
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
