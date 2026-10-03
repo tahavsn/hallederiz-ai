@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Hallederiz AI</string>
     <string name="title_activity_main">Hallederiz AI</string>
-    <string name="package_name">com.tahavsn.hallederiz</string>
-    <string name="custom_url_scheme">com.tahavsn.hallederiz</string>
+    <string name="package_name">app.hallederiz.ai</string>
+    <string name="custom_url_scheme">app.hallederiz.ai</string>
 </resources>

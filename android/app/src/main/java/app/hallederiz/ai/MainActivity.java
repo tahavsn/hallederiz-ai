@@ -1,4 +1,4 @@
-package com.tahavsn.hallederiz;
+package app.hallederiz.ai;
 
 import com.getcapacitor.BridgeActivity;
 
