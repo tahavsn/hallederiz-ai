@@ -3,6 +3,7 @@ name: Android build
 on:
   pull_request:
   push:
+    branches: ['claude/**']
     tags: ['v*']
   workflow_dispatch:
 
@@ -31,28 +32,21 @@ jobs:
       - run: pnpm build
       - run: pnpm exec cap sync android
 
-      - name: Build debug APK
-        working-directory: android
-        run: ./gradlew assembleDebug
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: hallederiz-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
-
-      - name: Build signed release bundle (AAB)
-        if: env.HAS_KEYSTORE == 'true'
+      - name: Build release bundle (AAB)
         working-directory: android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
-          ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/upload.jks" ./gradlew bundleRelease
+          # Signed with the upload key when the secrets are set; unsigned otherwise
+          if [ "$HAS_KEYSTORE" = "true" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/upload.jks"
+          fi
+          ./gradlew bundleRelease
 
       - uses: actions/upload-artifact@v4
-        if: env.HAS_KEYSTORE == 'true'
         with:
           name: hallederiz-release-aab
           path: android/app/build/outputs/bundle/release/*.aab

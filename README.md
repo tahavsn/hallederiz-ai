@@ -31,8 +31,8 @@ pnpm build && pnpm exec cap sync android   # copy the web build into the Android
 pnpm exec cap open android                 # open in Android Studio
 ```
 
-`.github/workflows/android.yml` builds a debug APK on every PR (download it from the run's artifacts).
-Pushing a `v*` tag (e.g. `v1.0.0`) builds a signed release bundle (`.aab`) for Google Play,
+`.github/workflows/android.yml` builds a release bundle (`.aab`) on every PR and `claude/*` branch push (unsigned unless the secrets below are set).
+Pushing a `v*` tag (e.g. `v1.0.0`) builds the same bundle, signed for Google Play,
 provided these repository secrets are set:
 
 | Secret | Value |
