@@ -1,0 +1,8 @@
+{
+  "appId": "com.tahavsn.hallederiz",
+  "appName": "Hallederiz AI",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#f6f1ea"
+  }
+}

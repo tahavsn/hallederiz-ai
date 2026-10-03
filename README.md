@@ -21,3 +21,32 @@ No backend, no API keys, no actual work done.
 Pushes to `master` deploy to GitHub Pages via `.github/workflows/deploy.yml`
 (Settings → Pages → Source must be set to **GitHub Actions**).
 Live at https://tahavsn.github.io/hallederiz-ai/
+
+## Android / Google Play
+
+The Android app wraps the same web build with [Capacitor](https://capacitorjs.com) (`android/`).
+
+```bash
+pnpm build && pnpm exec cap sync android   # copy the web build into the Android project
+pnpm exec cap open android                 # open in Android Studio
+```
+
+`.github/workflows/android.yml` builds a debug APK on every PR (download it from the run's artifacts).
+Pushing a `v*` tag (e.g. `v1.0.0`) builds a signed release bundle (`.aab`) for Google Play,
+provided these repository secrets are set:
+
+| Secret | Value |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 upload.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | keystore password |
+| `ANDROID_KEY_ALIAS` | `upload` |
+| `ANDROID_KEY_PASSWORD` | key password |
+
+Create the upload keystore once (keep it and its passwords somewhere safe):
+
+```bash
+keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Store listing text, graphics and Play Console answers are in [`store/`](store/README.md).
+To refresh icons and splash screens after editing `assets/`: `pnpm exec capacitor-assets generate --android`.
