@@ -9,9 +9,15 @@ a quick round of tavla…), get stuck at 99%, and tell you to come back next wee
 ## Run
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Build a static bundle with `npm run build` (output in `dist/`, works from any path).
+Build a static bundle with `pnpm build` (output in `dist/`, works from any path).
 No backend, no API keys, no actual work done.
+
+## Deploy
+
+Pushes to `master` deploy to GitHub Pages via `.github/workflows/deploy.yml`
+(Settings → Pages → Source must be set to **GitHub Actions**).
+Live at https://tahavsn.github.io/hallederiz-ai/
